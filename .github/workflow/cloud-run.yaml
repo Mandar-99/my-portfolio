@@ -1,0 +1,47 @@
+name: Deploy to Cloud Run
+
+on:
+  push:
+    branches:
+      - main   # Or your default branch
+
+jobs:
+  build-and-deploy:
+    runs-on: ubuntu-latest
+
+    steps:
+      # Checkout code
+      - name: Checkout
+        uses: actions/checkout@v3
+
+      # Authenticate GCP
+      - name: Set up GCP credentials
+        uses: google-github-actions/auth@v1
+        with:
+          credentials_json: ${{ secrets.GCP_SA_KEY }}
+
+      # Configure Docker for GCP
+      - name: Configure Docker
+        run: gcloud auth configure-docker
+
+      # Build Docker image
+      - name: Build Docker image
+        run: |
+          IMAGE=gcr.io/qwiklabs-gcp-03-815eb494fffe/my-portfolio
+          docker build -t $IMAGE .
+
+      # Push Docker image to GCR
+      - name: Push Docker image
+        run: |
+          IMAGE=gcr.io/qwiklabs-gcp-03-815eb494fffe/my-portfolio
+          docker push $IMAGE
+
+      # Deploy to Cloud Run
+      - name: Deploy to Cloud Run
+        run: |
+          IMAGE=gcr.io/qwiklabs-gcp-03-815eb494fffe/my-portfolio
+          gcloud run deploy my-portfolio \
+            --image $IMAGE \
+            --region us-central1 \
+            --platform managed \
+            --allow-unauthenticated
