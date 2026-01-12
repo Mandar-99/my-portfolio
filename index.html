@@ -3,38 +3,77 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>My Portfolio | Software Developer</title>
+    <meta name="description" content="Mandar - Cloud & DevOps Engineer Portfolio">
+    <title>Mandar | Cloud & DevOps Engineer</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
     <link rel="stylesheet" href="style.css">
 </head>
 <body>
-    <nav>
-        <div class="logo">Portfolio</div>
-        <ul>
-            <li><a href="#home">Home</a></li>
-            <li><a href="#projects">Projects</a></li>
-            <li><a href="#contact">Contact</a></li>
-        </ul>
-    </nav>
+    <header>
+        <nav>
+            <div class="logo">Mandar<span>.io</span></div>
+            <ul class="nav-links">
+                <li><a href="#home">Home</a></li>
+                <li><a href="#skills">Skills</a></li>
+                <li><a href="#projects">Projects</a></li>
+                <li><a href="#contact">Contact</a></li>
+            </ul>
+        </nav>
+    </header>
 
-    <section id="home" class="hero">
-        <h1>Hi, I'm <span class="highlight">Mandar</span></h1>
-        <p>I am a Cloud and Devops Engineer | Architect Cloud solutions | Automating infrastructure |Implementing CI CD.</p>
-        <a href="#projects" class="btn">View My Work</a>
-    </section>
-
-    <section id="projects">
-        <h2>My Projects</h2>
-        <div class="project-grid" id="project-container">
+    <main>
+        <section id="home" class="hero">
+            <div class="hero-content">
+                <h1>Hi, I'm <span class="highlight">Mandar</span></h1>
+                <p class="subtitle">Cloud & DevOps Engineer</p>
+                <p class="description">Architecting scalable cloud solutions, automating CI/CD pipelines, and managing Infrastructure as Code.</p>
+                <div class="hero-btns">
+                    <a href="#projects" class="btn primary">View My Work</a>
+                    <a href="#contact" class="btn secondary">Contact Me</a>
+                </div>
             </div>
-    </section>
+        </section>
 
-    <section id="contact">
-        <h2>Get In Touch with Mw</h2>
-        <p>Email: mandarkokate99@gmail.com</p>
-        <div class="socials">
-            <a href="#">GitHub</a> | <a href="#">LinkedIn</a>
+        <section id="skills" class="section-padding">
+            <h2 class="section-title">Technical Expertise</h2>
+            <div class="skills-grid">
+                <div class="skill-category">
+                    <i class="fab fa-aws"></i>
+                    <h3>Cloud</h3>
+                    <p>AWS, Azure, GCP</p>
+                </div>
+                <div class="skill-category">
+                    <i class="fas fa-container-storage"></i>
+                    <h3>Containers</h3>
+                    <p>Docker, Kubernetes</p>
+                </div>
+                <div class="skill-category">
+                    <i class="fas fa-code-branch"></i>
+                    <h3>DevOps</h3>
+                    <p>Jenkins, Terraform, Ansible</p>
+                </div>
+            </div>
+        </section>
+
+        <section id="projects" class="section-padding">
+            <h2 class="section-title">Featured Projects</h2>
+            <div class="project-grid" id="project-container">
+                </div>
+        </section>
+    </main>
+
+    <footer id="contact">
+        <div class="footer-content">
+            <h2>Get In Touch</h2>
+            <p>Ready to automate and scale? Let's talk.</p>
+            <a href="mailto:mandarkokate99@gmail.com" class="email-link">mandarkokate99@gmail.com</a>
+            <div class="socials">
+                <a href="https://github.com/yourusername" target="_blank"><i class="fab fa-github"></i> GitHub</a>
+                <a href="https://linkedin.com/in/yourusername" target="_blank"><i class="fab fa-linkedin"></i> LinkedIn</a>
+            </div>
+            <p class="copyright">&copy; 2024 Mandar. All rights reserved.</p>
         </div>
-    </section>
+    </footer>
 
     <script src="script.js"></script>
 </body>
